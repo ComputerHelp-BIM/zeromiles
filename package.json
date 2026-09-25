@@ -1,0 +1,10 @@
+{
+  "name": "zeromiles-website",
+  "version": "1.0.1",
+  "private": true,
+  "description": "ZeroMiles marketing website. Static HTML, CSS and JavaScript; no build step.",
+  "scripts": {
+    "dev": "npx --yes serve@14 . -l 3000"
+  },
+  "license": "UNLICENSED"
+}
