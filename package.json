@@ -1,8 +1,8 @@
 {
   "name": "zeromiles-website",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "private": true,
-  "description": "ZeroMiles marketing website. Static HTML, CSS and JavaScript; no build step.",
+  "description": "ZeroMiles marketing website. Static HTML, CSS and JavaScript; no build step needed to deploy.",
   "scripts": {
     "dev": "npx --yes serve@14 . -l 3000"
   },

@@ -1,72 +1,195 @@
 /*!
  * ZeroMiles website script
- * Version: 1.0.1 (see CHANGELOG.md)
+ * Version 2.0.0 (see CHANGELOG.md)
  *
- * No dependencies. Every feature is progressive: the site stays readable
- * and navigable if this file fails to load.
+ * No dependencies. Every feature is progressive: without this file the
+ * site stays readable, all links work and videos show their poster frame.
  *
- * Modules:
- *   1. Mobile navigation
- *   2. Parallax
- *   3. Client carousel pause control
- *   4. Consent banner + consent-gated Vercel Web Analytics
- *   5. Forms (Web3Forms)
- *   6. Small helpers (current year)
+ *   1. Header: solid-on-scroll, mobile menu, mega menu
+ *   2. Background videos: play/pause control, pause when off screen
+ *   3. Parallax
+ *   4. Name strips (marquee) pause control
+ *   5. Consent banner + consent-gated Vercel Web Analytics
+ *   6. Forms (Web3Forms)
+ *   7. Helpers
  */
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------
-     Configuration
-     ------------------------------------------------------------------ */
   var CONFIG = {
     consentKey: "zm-consent",
-    consentVersion: "1.0.0",           // bump when the Cookie Policy changes materially
+    consentVersion: "2.0.0",          // bump when the Cookie Policy changes materially
     analyticsSrc: "/_vercel/insights/script.js",
     web3formsEndpoint: "https://api.web3forms.com/submit",
-    web3formsPlaceholder: "YOUR_WEB3FORMS_ACCESS_KEY"
+    web3formsPlaceholder: "YOUR_WEB3FORMS_ACCESS_KEY",
+    desktopQuery: "(min-width: 1101px)",
+    hoverOpenDelay: 120,
+    hoverCloseDelay: 220
   };
 
-  /* ------------------------------------------------------------------
-     1. Mobile navigation
-     ------------------------------------------------------------------ */
-  function initNav() {
-    var toggle = document.querySelector("[data-nav-toggle]");
-    var nav = document.getElementById("site-nav");
-    if (!toggle || !nav) return;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var desktop = window.matchMedia(CONFIG.desktopQuery);
 
-    function setOpen(open) {
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.querySelector("[data-nav-label]").textContent = open ? "Close" : "Menu";
-      // On desktop the stylesheet keeps the nav visible regardless of [hidden].
-      nav.hidden = !open;
+  /* ------------------------------------------------------------------
+     1. Header
+     ------------------------------------------------------------------ */
+  function initHeader() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+
+    // 1a. Overlay header on the home page turns solid after scrolling.
+    if (document.body.classList.contains("has-overlay-header")) {
+      var onScroll = function () { header.classList.toggle("is-solid", window.scrollY > 40); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
     }
 
-    // Closed by default once JS runs. Without JS the nav stays visible.
-    setOpen(false);
+    var nav = document.getElementById("site-nav");
+    var toggle = document.querySelector("[data-nav-toggle]");
+    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-mega]"));
+    var openTimer = null;
+    var closeTimer = null;
 
-    // Close the mobile menu after choosing an in-page link.
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setOpen(false);
+    function panelFor(btn) { return document.getElementById(btn.getAttribute("aria-controls")); }
+
+    function closeAll(except) {
+      triggers.forEach(function (btn) {
+        if (btn === except) return;
+        btn.setAttribute("aria-expanded", "false");
+        panelFor(btn).hidden = true;
+      });
+      updateHeaderState();
+    }
+
+    function setPanel(btn, open) {
+      if (open) closeAll(btn);
+      btn.setAttribute("aria-expanded", String(open));
+      panelFor(btn).hidden = !open;
+      updateHeaderState();
+    }
+
+    function updateHeaderState() {
+      var anyOpen = triggers.some(function (b) { return b.getAttribute("aria-expanded") === "true"; });
+      var mobileOpen = toggle && toggle.getAttribute("aria-expanded") === "true";
+      header.classList.toggle("is-open", anyOpen || mobileOpen);
+    }
+
+    // 1b. Mega menu: click or Enter/Space toggles; hover opens on desktop.
+    triggers.forEach(function (btn) {
+      var item = btn.parentElement;
+      btn.addEventListener("click", function () {
+        setPanel(btn, btn.getAttribute("aria-expanded") !== "true");
+      });
+      item.addEventListener("mouseenter", function () {
+        if (!desktop.matches) return;
+        clearTimeout(closeTimer);
+        clearTimeout(openTimer);
+        openTimer = setTimeout(function () { setPanel(btn, true); }, CONFIG.hoverOpenDelay);
+      });
+      item.addEventListener("mouseleave", function () {
+        if (!desktop.matches) return;
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { setPanel(btn, false); }, CONFIG.hoverCloseDelay);
+      });
     });
 
-    toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    // Close when focus or a click leaves the header.
+    document.addEventListener("click", function (e) {
+      if (!header.contains(e.target)) closeAll();
+    });
+    header.addEventListener("focusout", function (e) {
+      if (desktop.matches && e.relatedTarget && !header.contains(e.relatedTarget)) closeAll();
     });
 
+    // 1c. Mobile menu.
+    function setMobile(open) {
+      if (!toggle || !nav) return;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.querySelector("[data-nav-label]").textContent = open ? "Close" : "Menu";
+      nav.hidden = !open;
+      document.body.classList.toggle("menu-open", open && !desktop.matches);
+      if (!open) closeAll();
+      updateHeaderState();
+    }
+    if (toggle && nav) {
+      setMobile(false);
+      toggle.addEventListener("click", function () {
+        setMobile(toggle.getAttribute("aria-expanded") !== "true");
+      });
+      desktop.addEventListener("change", function () { setMobile(false); });
+    }
+
+    // 1d. Escape closes the innermost open thing and returns focus.
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
+      if (e.key !== "Escape") return;
+      var open = triggers.filter(function (b) { return b.getAttribute("aria-expanded") === "true"; })[0];
+      if (open) {
+        setPanel(open, false);
+        open.focus();
+      } else if (toggle && toggle.getAttribute("aria-expanded") === "true") {
+        setMobile(false);
         toggle.focus();
       }
     });
   }
 
   /* ------------------------------------------------------------------
-     2. Parallax
-     Elements with data-parallax="0.15" move by (distance from viewport
-     centre x speed). Only elements currently on screen are updated, and
-     updates are batched into one animation frame.
+     2. Background videos
+     - Muted, looping, decorative (aria-hidden), with a visible pause
+       button (WCAG 2.2.2).
+     - Start paused if the device asks for reduced motion.
+     - Pause automatically while off screen to save battery and data.
+     ------------------------------------------------------------------ */
+  function initVideos() {
+    var videos = Array.prototype.slice.call(document.querySelectorAll("video[data-bg-video]"));
+    if (!videos.length) return;
+
+    videos.forEach(function (video) {
+      var btn = document.querySelector('[data-video-toggle="' + video.id + '"]');
+      var userPaused = reduceMotion;
+      var onScreen = false;
+
+      function label(paused) {
+        if (!btn) return;
+        btn.setAttribute("aria-pressed", String(paused));
+        btn.querySelector("[data-video-label]").textContent = paused ? "Play background video" : "Pause background video";
+      }
+
+      function sync() {
+        if (!userPaused && onScreen) {
+          var p = video.play();
+          if (p && p.catch) p.catch(function () { /* autoplay blocked: poster stays */ });
+        } else {
+          video.pause();
+        }
+      }
+
+      label(userPaused);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          userPaused = !userPaused;
+          label(userPaused);
+          sync();
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          onScreen = entries[0].isIntersecting;
+          sync();
+        }, { threshold: 0.05 }).observe(video);
+      } else {
+        onScreen = true;
+        sync();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     3. Parallax
+     Elements with data-parallax="0.2" lag behind the scroll by that
+     factor, measured from the centre of the viewport. Only elements on
+     screen are updated, batched into one animation frame.
      ------------------------------------------------------------------ */
   function initParallax() {
     var items = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
@@ -82,19 +205,18 @@
         var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
         var host = el.parentElement || el;
         var rect = host.getBoundingClientRect();
-        // Positive speed = layer lags behind the scroll (reads as further away).
         var offset = (vh / 2 - (rect.top + rect.height / 2)) * speed;
-
-        // Photos inside .frame have 8% of overscan; clamp so edges never show.
-        if (el.tagName === "IMG") {
-          var limit = rect.height * 0.08;
-          offset = Math.max(-limit, Math.min(limit, offset));
+        // Media inside a frame has 8% overscan; clamp so edges never show.
+        var limit = parseFloat(el.getAttribute("data-parallax-limit"));
+        if (!isNaN(limit)) {
+          var max = rect.height * limit;
+          offset = Math.max(-max, Math.min(max, offset));
         }
         el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
       });
     }
 
-    function requestUpdate() {
+    function request() {
       if (!ticking) {
         ticking = true;
         window.requestAnimationFrame(update);
@@ -102,15 +224,14 @@
     }
 
     if ("IntersectionObserver" in window) {
-      // Observe the container (it does not move); update the child that does.
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var child = entry.target.__parallaxChild;
           if (entry.isIntersecting) visible.add(child);
           else visible.delete(child);
         });
-        requestUpdate();
-      }, { rootMargin: "20% 0px" });
+        request();
+      }, { rootMargin: "25% 0px" });
       items.forEach(function (el) {
         var host = el.parentElement || el;
         host.__parallaxChild = el;
@@ -120,53 +241,46 @@
       items.forEach(function (el) { visible.add(el); });
     }
 
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    requestUpdate();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    request();
   }
 
   /* ------------------------------------------------------------------
-     3. Client carousel
-     Auto-scrolls with CSS. The button pauses/resumes it (WCAG 2.2.2).
-     Starts paused when the visitor's device asks for reduced motion.
+     4. Name strips
      ------------------------------------------------------------------ */
   function initMarquee() {
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelectorAll("[data-marquee]").forEach(function (root) {
       var btn = root.querySelector("[data-marquee-toggle]");
       if (!btn) return;
+      var what = btn.getAttribute("data-what") || "list";
       function setPaused(paused) {
         root.classList.toggle("is-paused", paused);
         btn.setAttribute("aria-pressed", String(paused));
-        btn.textContent = paused ? "Play client list" : "Pause client list";
+        btn.textContent = (paused ? "Play " : "Pause ") + what;
       }
-      setPaused(reduce);
-      btn.addEventListener("click", function () {
-        setPaused(!root.classList.contains("is-paused"));
-      });
+      setPaused(reduceMotion);
+      btn.addEventListener("click", function () { setPaused(!root.classList.contains("is-paused")); });
     });
   }
 
   /* ------------------------------------------------------------------
-     4. Consent banner + analytics
-     Vercel Web Analytics is cookieless, but we still load it only after
-     the visitor accepts. The stored choice is strictly necessary.
+     5. Consent banner + analytics
      ------------------------------------------------------------------ */
   function readConsent() {
     try {
       var raw = window.localStorage.getItem(CONFIG.consentKey);
       if (!raw) return null;
       var data = JSON.parse(raw);
-      if (data.version !== CONFIG.consentVersion) return null; // re-ask after policy change
-      return data;
+      return data.version === CONFIG.consentVersion ? data : null;
     } catch (e) {
-      return null; // storage blocked: treat as no choice, analytics stays off
+      return null;
     }
   }
 
   function writeConsent(analytics) {
     var data = { version: CONFIG.consentVersion, analytics: analytics, date: new Date().toISOString() };
-    try { window.localStorage.setItem(CONFIG.consentKey, JSON.stringify(data)); } catch (e) { /* ignore */ }
+    try { window.localStorage.setItem(CONFIG.consentKey, JSON.stringify(data)); } catch (e) { /* storage blocked */ }
     return data;
   }
 
@@ -184,10 +298,10 @@
   function initConsent() {
     var banner = document.getElementById("consent");
     if (!banner) return;
+    var statusEls = document.querySelectorAll("[data-consent-status]");
 
-    var status = document.querySelectorAll("[data-consent-status]");
     function renderStatus(choice) {
-      status.forEach(function (el) {
+      statusEls.forEach(function (el) {
         el.textContent = !choice
           ? "You have not made a choice yet. Analytics is off."
           : choice.analytics
@@ -201,40 +315,29 @@
     if (choice && choice.analytics) loadAnalytics();
     if (!choice) banner.hidden = false;
 
-    var lastFocus = null;
-
+    var returnFocus = null;
     banner.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-consent]");
       if (!btn) return;
       var accepted = btn.getAttribute("data-consent") === "accept";
-      var saved = writeConsent(accepted);
-      renderStatus(saved);
+      renderStatus(writeConsent(accepted));
       banner.hidden = true;
-      if (accepted) {
-        loadAnalytics();
-      } else if (analyticsLoaded) {
-        // Script already running from an earlier "accept": reload to stop it.
-        window.location.reload();
-        return;
-      }
-      if (lastFocus) lastFocus.focus();
+      if (accepted) loadAnalytics();
+      else if (analyticsLoaded) { window.location.reload(); return; }
+      if (returnFocus) returnFocus.focus();
     });
 
     document.querySelectorAll("[data-cookie-settings]").forEach(function (el) {
       el.addEventListener("click", function () {
-        lastFocus = el;
+        returnFocus = el;
         banner.hidden = false;
-        var first = banner.querySelector("button");
-        if (first) first.focus();
+        banner.querySelector("button").focus();
       });
     });
   }
 
   /* ------------------------------------------------------------------
-     5. Forms (Web3Forms)
-     - Native HTML validation, with messages shown next to each field.
-     - Consent is recorded with a timestamp and policy version.
-     - Honeypot field "botcheck" filters simple spam bots.
+     6. Forms (Web3Forms)
      ------------------------------------------------------------------ */
   function fieldMessage(input) {
     var v = input.validity;
@@ -253,21 +356,31 @@
     if (err) err.textContent = msg;
   }
 
+  function prefillFromQuery(form) {
+    // /request-demo?topic=contact-centre preselects the matching option.
+    var topic = new URLSearchParams(window.location.search).get("topic");
+    var select = form.querySelector("select[data-prefill]");
+    if (!topic || !select) return;
+    Array.prototype.forEach.call(select.options, function (o) {
+      if (o.getAttribute("data-key") === topic) select.value = o.value;
+    });
+  }
+
   function initForms() {
     document.querySelectorAll("form[data-web3form]").forEach(function (form) {
       var statusEl = form.querySelector("[data-form-status]");
       var submitBtn = form.querySelector("[type=submit]");
-      var submitLabel = submitBtn ? submitBtn.textContent : "";
+      var submitLabel = submitBtn.textContent;
       var fields = form.querySelectorAll("input:not([type=hidden]):not(.trap), select, textarea");
 
       form.setAttribute("novalidate", "");
+      prefillFromQuery(form);
 
       fields.forEach(function (input) {
-        input.addEventListener("blur", function () {
-          if (input.getAttribute("aria-invalid") === "true") showError(input, fieldMessage(input));
-        });
-        input.addEventListener("change", function () {
-          if (input.getAttribute("aria-invalid") === "true") showError(input, fieldMessage(input));
+        ["blur", "change"].forEach(function (evt) {
+          input.addEventListener(evt, function () {
+            if (input.getAttribute("aria-invalid") === "true") showError(input, fieldMessage(input));
+          });
         });
       });
 
@@ -279,7 +392,6 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        // Validate all fields, focus the first invalid one.
         var firstBad = null;
         fields.forEach(function (input) {
           var msg = input.checkValidity() ? "" : fieldMessage(input);
@@ -298,7 +410,6 @@
           return;
         }
 
-        // Record what the visitor agreed to, and when.
         var stamp = form.querySelector("[name=consent_recorded_at]");
         if (stamp) stamp.value = new Date().toISOString();
 
@@ -315,12 +426,12 @@
           body: JSON.stringify(data)
         })
           .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
-          .then(function (result) {
-            if (result.ok && result.json && result.json.success) {
+          .then(function (r) {
+            if (r.ok && r.json && r.json.success) {
               form.reset();
               setStatus("ok", form.getAttribute("data-success") || "Sent. We will reply by email.");
             } else {
-              throw new Error((result.json && result.json.message) || "Request failed");
+              throw new Error((r.json && r.json.message) || "Request failed");
             }
           })
           .catch(function () {
@@ -335,16 +446,15 @@
   }
 
   /* ------------------------------------------------------------------
-     6. Helpers
+     7. Helpers
      ------------------------------------------------------------------ */
   function initYear() {
-    document.querySelectorAll("[data-year]").forEach(function (el) {
-      el.textContent = String(new Date().getFullYear());
-    });
+    document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
   }
 
   function init() {
-    initNav();
+    initHeader();
+    initVideos();
     initParallax();
     initMarquee();
     initConsent();
