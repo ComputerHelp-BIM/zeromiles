@@ -5,35 +5,48 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### To do before launch
-- Fill every `[To confirm]` placeholder (README section 4) and add the Web3Forms key.
-- Replace the logo PNG with a higher-resolution or SVG version.
-- Replace stock photos and videos with real ZeroMiles installations as they become available.
-- Legal review of all policy pages; approve Insights drafts and remove `noindex`.
+- Fill every `[To confirm]` placeholder (README section 3) and add the Web3Forms key.
+- Replace logo PNGs with official vector (SVG) versions.
+- Client check of the system diagrams and the coverage map.
+- Replace stock media with real ZeroMiles installations as they become available.
+- Legal review of the policy pages; approve the Insights drafts and remove `noindex`.
 
-## [2.0.0] - 2026-11-03
+## [3.0.0] - 2026-11-03
 
-Redesign modelled on a large AV-integrator site structure. Major version because URLs and page structure changed.
+Major release: new logo treatment, imagery and page sections. All URLs unchanged.
 
 ### Added
-- Full-screen video hero (montage of four free-licence clips) with pause control.
-- Mega-menu navigation for Solutions, Services, Industries and Company, with promo panels; accordion menu on phones.
-- Overlay header on the home page that turns solid on scroll.
-- Design / Build / Manage section, technology strip, client strip, image-led service cards, full-width city video band with key figures, insight cards, "How can we help?" closing block.
-- 13 new detail pages: 4 solutions, 5 services, 4 industries, each with its own hero, breadcrumbs, related cards and a demo link that preselects the topic in the form.
-- Contact page (sales, support, careers, investors, press, offices, directions link) and Support page.
-- Background videos pause when off screen and start paused for reduced-motion users.
-- Free-licence media: 18 CC0 photos, 5 videos and 11 stills from Mixkit Free-licence clips, all recorded in `assets/CREDITS.md`.
-- Organisation structured data (JSON-LD) on the home page.
-- Optional page generator in `_source/`, excluded from deployment by `.vercelignore`.
+- Technical diagrams drawn for the site on all four solution pages: conference room plan, phone system topology, contact-centre flow, auditorium plan. Each has a full text description for screen readers and scrolls sideways on phones instead of shrinking.
+- India coverage map with the eight service hubs and installation towns, on the home page and About page. Drawn from Natural Earth's India point-of-view edition, following the Government of India's official boundaries.
+- Three new background videos (contact centre, remote call, event camera) and new stills, all from Mixkit Free-licence clips.
+- Four new CC0 photos: robotic assembly line, lecture hall, doctor consultation, interactive display.
+- `_source/make_media.py` and `media-manifest.json`: rebuild every media file and trace each one to its source clip and timestamp.
 
 ### Changed
-- Light content sections alternate with dark video and photo bands; buttons are pill-shaped.
-- Content Security Policy now allows self-hosted video (`media-src 'self'`).
-- Accessibility statement updated for menus and videos.
-- Consent version bumped to 2.0.0, so returning visitors are asked again.
+- Logo: light-on-dark version in the header and footer replaces the white box; colour version kept for light backgrounds. Files sized for sharp display on high-resolution screens.
+- One colour grade applied to every photo, still and video, so the imagery reads as one set.
+- Each page has its own hero image or video; repeated images across pages reduced.
+- Copy review:
+  - Headings no longer end in full stops.
+  - "on-premises" is used consistently.
+  - Support plans read 8×5 and 24×7×365.
+  - Cards say what the link does ("See how it works", "See what's included", "See what we set up") instead of "Explore".
+  - One name for the main action ("Request a demo").
+  - Demo-form options are grouped.
+  - Reworded awkward lines.
+- Structured data now points to the colour logo.
 
-### Kept from 1.0.1
-- All confirmed facts, client names, policy text, forms, consent behaviour, redirects from old `.php` pages.
+### Removed
+- Dated photos: 1970s-style boardroom, empty wooden factory hall, opera-house auditorium.
+
+### Fixed
+- The demo form's consent checkbox shared its `id` with the cookie banner, which stopped the banner from working on that page (present since 1.0.0).
+- The map note inherited the band's large text style.
+
+## [2.0.0] - 2026-11-03
+### Added
+- Redesign modelled on a large AV-integrator site: video hero, mega menus, Design / Build / Manage, technology and client strips, service cards, city video band, insights, "How can we help?".
+- 13 detail pages, Contact and Support pages, free-licence media, page generator.
 
 ## [1.0.1] - 2026-09-25
 ### Changed
@@ -41,4 +54,4 @@ Redesign modelled on a large AV-integrator site structure. Major version because
 
 ## [1.0.0] - 2026-09-25
 ### Added
-- First multi-page rebuild of zeromiles.net.in with legal pages, consent banner and Web3Forms forms.
+- First multi-page rebuild with legal pages, consent banner and Web3Forms forms.
