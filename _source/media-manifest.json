@@ -1,0 +1,163 @@
+{
+ "mixkit": {
+  "42644": "business-meeting-in-a-meeting-room-42644",
+  "42648": "business-man-exposing-graphs-42648",
+  "42666": "presentation-during-a-work-team-meeting-42666",
+  "4844": "young-female-employee-having-a-video-call-with-a-client-4844",
+  "918": "busy-office-space-918",
+  "41375": "tour-high-above-a-city-at-dusk-41375",
+  "4833": "female-doctor-talking-on-a-video-call-4833",
+  "4547": "people-having-a-work-meeting-around-a-table-4547",
+  "4813": "business-partners-meeting-4813",
+  "4807": "woman-working-on-a-computer-in-a-boardroom-4807",
+  "308": "man-working-on-his-laptop-308",
+  "4809": "business-people-at-work-meeting-4809",
+  "4610": "woman-and-man-working-at-a-call-center-4610",
+  "1512": "professional-video-camera-on-a-tripod-recording-a-talk-1512",
+  "10446": "having-a-video-call-working-from-home-10446"
+ },
+ "videos": {
+  "hero": [
+   [
+    "42644",
+    0.5,
+    4.2
+   ],
+   [
+    "42648",
+    0.3,
+    4.2
+   ],
+   [
+    "4844",
+    2.0,
+    4.2
+   ],
+   [
+    "918",
+    2.0,
+    4.2
+   ]
+  ],
+  "band-city": [
+   [
+    "41375",
+    0.0,
+    12.0
+   ]
+  ],
+  "clip-video-call": [
+   [
+    "4844",
+    0.0,
+    10.0
+   ]
+  ],
+  "clip-remote-call": [
+   [
+    "10446",
+    0.0,
+    10.0
+   ]
+  ],
+  "clip-contact-centre": [
+   [
+    "4610",
+    0.0,
+    10.0
+   ]
+  ],
+  "clip-meeting-room": [
+   [
+    "42666",
+    0.0,
+    8.5
+   ]
+  ],
+  "clip-healthcare-call": [
+   [
+    "4833",
+    1.0,
+    10.0
+   ]
+  ],
+  "clip-events": [
+   [
+    "1512",
+    3.0,
+    10.0
+   ]
+  ]
+ },
+ "stills": {
+  "still-display-wall": [
+   "42644",
+   3.0
+  ],
+  "still-presenter": [
+   "42648",
+   2.0
+  ],
+  "still-team-table": [
+   "4547",
+   10.0
+  ],
+  "still-client-meeting": [
+   "4813",
+   6.0
+  ],
+  "still-whiteboard-call": [
+   "4807",
+   5.0
+  ],
+  "still-laptop": [
+   "308",
+   6.0
+  ],
+  "still-overhead-table": [
+   "4809",
+   12.0
+  ],
+  "still-contact-centre": [
+   "4610",
+   9.0
+  ],
+  "still-video-call": [
+   "4844",
+   3.0
+  ],
+  "still-meeting-room": [
+   "42666",
+   3.0
+  ],
+  "still-healthcare-call": [
+   "4833",
+   4.0
+  ],
+  "still-camera": [
+   "1512",
+   15.0
+  ]
+ },
+ "photos": [
+  "photo-auditorium",
+  "photo-boardroom-glass",
+  "photo-city-light-trails",
+  "photo-classroom-modern",
+  "photo-classroom-projector",
+  "photo-conference-microphone",
+  "photo-contact-centre-agent",
+  "photo-data-centre",
+  "photo-desk-headset",
+  "photo-meeting-room-display",
+  "photo-meeting-room-long",
+  "photo-office-tower-night",
+  "photo-patch-cables",
+  "photo-rack-cabling",
+  "photo-technician-rack",
+  "photo-factory-robots",
+  "photo-lecture-hall",
+  "photo-doctor-consultation",
+  "photo-interactive-display"
+ ]
+}

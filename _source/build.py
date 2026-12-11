@@ -34,6 +34,8 @@ def main():
         "insights.html": P.insights_index(articles),
         "accessibility.html": P.accessibility(),
         "404.html": P.not_found(),
+        "spaces.html": P.spaces_page(),
+        "partners.html": P.partners_page(),
     }
     for s in P.D.SOLUTIONS:
         pages[f"solutions/{s['slug']}.html"] = P.solution_page(s)
@@ -44,7 +46,7 @@ def main():
     for a in articles:
         pages[f"insights/{a['slug']}.html"] = P.article(a, articles)
 
-    legal_imgs = {"privacy": "photo-rack-cabling.webp", "terms": "photo-boardroom-dark.webp",
+    legal_imgs = {"privacy": "photo-rack-cabling.webp", "terms": "photo-meeting-room-long.webp",
                   "refunds": "photo-desk-headset.webp", "cookies": "photo-data-centre.webp"}
     titles = {"privacy": "Privacy policy", "terms": "Terms of service", "refunds": "Refund policy", "cookies": "Cookie policy"}
     for key, img in legal_imgs.items():

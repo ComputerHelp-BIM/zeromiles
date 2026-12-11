@@ -1,9 +1,12 @@
-"""Shared layout for the ZeroMiles v2 static site generator (internal build tool, not deployed)."""
+"""Shared layout for the ZeroMiles static site generator (internal build tool, not deployed)."""
+import json
+import os
+import re
 from html import escape
 
-VERSION = "2.0.0"
+VERSION = "4.0.0"
 BASE_URL = "https://www.zeromiles.net.in"
-UPDATED = "3 November 2026"
+UPDATED = "11 December 2026"
 IMG = "/assets/img/"
 VID = "/assets/video/"
 
@@ -13,11 +16,12 @@ def todo(text):
     return f'<span class="todo">[To confirm: {text}]</span>'
 
 
-SEP_PIN = ('<svg class="marquee__sep" viewBox="0 0 20 28" aria-hidden="true" focusable="false">'
-           '<path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 6.3 8.5 16 8.5 16s8.5-9.7 8.5-16c0-4.7-3.8-8.5-8.5-8.5z" fill="#d81f27"/>'
-           '<circle cx="10" cy="10" r="3" fill="#fff"/></svg>')
+SEP_PIN = '<span class="marquee__sep" aria-hidden="true"></span>'
 
-LOGO = f'<img class="brand__logo" src="{IMG}zeromiles-logo.png" alt="ZeroMiles home" width="146" height="57">'
+# Colour logo on white; reversed logo over the home-page video. CSS shows one.
+LOGO = (f'<img class="brand__logo brand__logo--colour" src="{IMG}logo-colour-mark.png" alt="ZeroMiles home" width="150" height="36">'
+        f'<img class="brand__logo brand__logo--reversed" src="{IMG}logo-reversed-mark.png" alt="ZeroMiles home" width="147" height="36">')
+LOGO_FULL = f'<img class="brand__logo brand__logo--full" src="{IMG}logo-reversed-full.png" alt="ZeroMiles: Simplifying enterprise collaboration" width="205" height="64">'
 
 
 # ---------------------------------------------------------------------
@@ -42,6 +46,7 @@ def mega_menus(data):
          "promo": ("still-team-table.webp", "A collaboration integrator since 2016",
                    "NASSCOM-incubated, with engineers in eight Indian cities.", "/about", "About ZeroMiles"),
          "links": [("/about", "About us", "Who we are and where we work"),
+                   ("/partners", "Technology partners", "The brands we are partnered with"),
                    ("/clients", "Clients", "Organisations we work with, by sector"),
                    ("/insights", "Insights", "Practical guides from our engineers"),
                    ("/support", "Support", "Help with a system we look after"),
@@ -70,14 +75,20 @@ def header(active, data):
             </div>
           </div>
         </li>''')
-    contact_cur = ' aria-current="page"' if active == "/contact" else ""
+    def cur(h):
+        return ' aria-current="page"' if active == h else ""
+    contact_cur = cur("/contact")
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="/">{LOGO}</a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul class="menu">
-        {"".join(items)}
+        {items[0]}
+        <li class="menu__item"><a class="menu__link" href="/spaces"{cur("/spaces")}>Spaces</a></li>
+        {"".join(items[1:3])}
+        <li class="menu__item"><a class="menu__link" href="/partners"{cur("/partners")}>Partners</a></li>
+        {items[3]}
         <li class="menu__item"><a class="menu__link" href="/contact"{contact_cur}>Contact</a></li>
         <li class="menu__item menu__cta"><a class="btn btn--primary" href="/request-demo">Request a demo</a></li>
       </ul>
@@ -98,7 +109,7 @@ def footer(data):
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="/">{LOGO}</a>
+        <a class="brand" href="/">{LOGO_FULL}</a>
         <address>
           <strong>ZeroMiles Technologies Services Pvt. Ltd.</strong><br>
           Head office: 308, Concorde Premises, Plot 66A, Sector 11, CBD Belapur, Navi Mumbai, Maharashtra 400614
@@ -114,7 +125,8 @@ def footer(data):
       <div><h2>Services</h2><ul>{srv}</ul></div>
       <div><h2>Industries</h2><ul>{ind}</ul></div>
       <div><h2>Company</h2><ul>
-        <li><a href="/about">About</a></li><li><a href="/clients">Clients</a></li>
+        <li><a href="/about">About</a></li><li><a href="/spaces">Meeting spaces</a></li>
+        <li><a href="/partners">Technology partners</a></li><li><a href="/clients">Clients</a></li>
         <li><a href="/insights">Insights</a></li><li><a href="/support">Support</a></li>
         <li><a href="/contact">Contact</a></li><li><a href="/request-demo">Request a demo</a></li>
         <li><a href="https://www.linkedin.com/company/zeromiles-technologies-services-pvt-ltd" rel="noopener">LinkedIn</a></li>
@@ -141,10 +153,11 @@ CONSENT = '''<section id="consent" class="consent" aria-labelledby="consent-titl
   </div>
 </section>'''
 
-ORG_JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZeroMiles Technologies Services Pvt. Ltd.","url":"https://www.zeromiles.net.in/","logo":"https://www.zeromiles.net.in/assets/img/zeromiles-logo.png","foundingDate":"2016","email":"sales@zeromiles.net.in","telephone":"+91-7718821882","address":{"@type":"PostalAddress","streetAddress":"308, Concorde Premises, Plot 66A, Sector 11, CBD Belapur","addressLocality":"Navi Mumbai","addressRegion":"Maharashtra","postalCode":"400614","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.linkedin.com/company/zeromiles-technologies-services-pvt-ltd"]}</script>'''
+ORG_JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZeroMiles Technologies Services Pvt. Ltd.","url":"https://www.zeromiles.net.in/","logo":"https://www.zeromiles.net.in/assets/img/logo-colour-full.png","foundingDate":"2016","email":"sales@zeromiles.net.in","telephone":"+91-7718821882","address":{"@type":"PostalAddress","streetAddress":"308, Concorde Premises, Plot 66A, Sector 11, CBD Belapur","addressLocality":"Navi Mumbai","addressRegion":"Maharashtra","postalCode":"400614","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.linkedin.com/company/zeromiles-technologies-services-pvt-ltd"]}</script>'''
 
 
 def page(*, path, title, description, body, data, overlay=False, noindex=False, og_image="og-image.png", jsonld=""):
+    body = re.sub(r"\.(\s*</h[1-3]>)", r"\1", body)  # headings carry no full stop
     canonical = BASE_URL + ("/" if path == "/" else path)
     full_title = title if title.startswith("ZeroMiles") else f"{title} | ZeroMiles"
     robots = '\n  <meta name="robots" content="noindex, follow">' if noindex else ""
@@ -164,7 +177,7 @@ def page(*, path, title, description, body, data, overlay=False, noindex=False, 
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{BASE_URL}{IMG}{og_image}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b0e22">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css?v={VERSION}">
@@ -190,8 +203,8 @@ def video_toggle(vid):
             f'<span class="video-toggle__icon" aria-hidden="true"></span><span data-video-label>Pause background video</span></button>')
 
 
-def bg_video(vid, src, poster, parallax="0.25", limit="0.09"):
-    return (f'<video id="{vid}" data-bg-video data-parallax="{parallax}" data-parallax-limit="{limit}" muted loop playsinline preload="metadata" '
+def bg_video(vid, src, poster, parallax="0.25", limit="0.09", extra=""):
+    return (f'<video id="{vid}" data-bg-video data-parallax="{parallax}" data-parallax-limit="{limit}"{extra} muted loop playsinline preload="metadata" '
             f'poster="{IMG}{poster}" aria-hidden="true" tabindex="-1"><source src="{VID}{src}" type="video/mp4"></video>')
 
 
@@ -267,7 +280,7 @@ def strip(title, names, what, rows=1, link=None, muted=False):
 
 
 def help_block():
-    return '''<section class="section section--white section--rule">
+    return '''<section class="section section--dark">
   <div class="container help">
     <div>
       <h2>How can we help?</h2>
@@ -275,12 +288,59 @@ def help_block():
     </div>
     <div class="btn-row">
       <a class="btn btn--primary" href="/request-demo">Request a demo</a>
-      <a class="btn btn--outline" href="/support">Get support</a>
+      <a class="btn btn--light" href="/support">Get support</a>
     </div>
   </div>
 </section>'''
 
 
 def related_cards(items, base, img_key="card_img"):
-    lis = "".join(f'<li>{card(f"{base}/{x["slug"]}", x[img_key], x["title"], x["short"], "Explore")}</li>' for x in items)
+    label = {"/solutions": "See how it works", "/services": "See what's included", "/industries": "See what we set up"}.get(base, "Read more")
+    lis = "".join(f'<li>{card(f"{base}/{x["slug"]}", x[img_key], x["title"], x["short"], label)}</li>' for x in items)
     return f'<ul class="cards cards--halves">{lis}</ul>' if len(items) % 2 == 0 else f'<ul class="cards">{lis}</ul>'
+
+
+# ---------------------------------------------------------------------
+# v4: partner logos and meeting-space tiles
+# ---------------------------------------------------------------------
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_LOGO_MANIFEST = os.path.join(_HERE, "partners-manifest.json")
+LOGOS = json.load(open(_LOGO_MANIFEST)) if os.path.exists(_LOGO_MANIFEST) else {}
+
+
+def partner_logo(slug, name, loading="lazy"):
+    """One-colour partner logo, sized so every brand has similar visual weight."""
+    m = LOGOS.get(slug)
+    if not m:
+        return f'<span class="logo-text">{escape(name)}</span>'
+    img = (f'<img class="logo" src="{IMG}partners/{m["file"]}" alt="{escape(name) if not m.get("icon") else ""}" '
+           f'width="{m["w"]}" height="{m["h"]}" loading="{loading}" decoding="async">')
+    if m.get("icon"):
+        # Icon-only product marks get their name as visible text
+        return f'<span class="logo-lockup">{img}<span class="logo-text">{escape(name)}</span></span>' if name else img
+    return img
+
+
+def logo_grid(slugs, names):
+    return '<ul class="logo-grid">' + "".join(f"<li>{partner_logo(s, names[s])}</li>" for s in slugs) + "</ul>"
+
+
+def logo_strip(title, slugs, names, link=None):
+    def items(hidden):
+        ah = ' aria-hidden="true"' if hidden else ""
+        return "".join(f'<li class="marquee__item marquee__item--logo"{ah}>{partner_logo(s, "" if hidden else names[s])}</li>' for s in slugs)
+    extra = f'<a class="text-link" href="{link[0]}">{link[1]}</a>' if link else ""
+    return f'''<div class="strip marquee" data-marquee>
+  <div class="strip__head"><h2>{title}</h2><div class="btn-row">{extra}<button class="marquee__toggle" type="button" data-marquee-toggle data-what="partner logos" aria-pressed="false">Pause partner logos</button></div></div>
+  <div class="marquee__viewport"><ul class="marquee__track marquee__track--logos" aria-label="{escape(title)}">{items(False)}{items(True)}</ul></div>
+</div>'''
+
+
+def space_tile(i, sp):
+    """Room-type tile: poster image, video plays on hover, focus or when centred on touch screens."""
+    slug = sp["slug"]
+    return (f'<a class="space" href="/spaces#{slug}" data-space>'
+            f'<video{" class=\"pos-" + sp["pos"] + "\"" if sp.get("pos") else ""} data-tile-video muted loop playsinline preload="none" poster="{IMG}poster-space-{slug}.webp" aria-hidden="true" tabindex="-1">'
+            f'<source data-src="{VID}space-{slug}.mp4" type="video/mp4"></video>'
+            f'<div class="space__top"><span>{i:02d}</span><span class="space__size">{sp["size"]}</span></div>'
+            f'<div><h3>{sp["title"]}</h3><p>{sp["short"]}</p><span class="text-link">See the setup</span></div></a>')

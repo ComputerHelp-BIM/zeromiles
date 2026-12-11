@@ -1,0 +1,289 @@
+[
+  {
+    "slug": "neat",
+    "name": "Neat",
+    "file": "neat.svg",
+    "source_url": "https://cdn.neat.no/v3/assets/img/neat-logo-dark.svg",
+    "notes": "Official site header logo (dark grey wordmark). White and purple variants also exist on cdn.neat.no."
+  },
+  {
+    "slug": "poly",
+    "name": "Poly / HP Poly",
+    "file": "poly.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Poly_Inc._Logo.svg",
+    "notes": "Poly propeller + wordmark (2019 Poly identity, used in Wikipedia infobox). Brand is now marketed as 'HP Poly' on hp.com, which publishes no separate Poly logo file; confirm whether the client wants this mark or an HP/HP Poly lockup."
+  },
+  {
+    "slug": "cisco",
+    "name": "Cisco",
+    "file": "cisco.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg",
+    "notes": "Current Cisco logo (2016 blue bridge mark + wordmark)."
+  },
+  {
+    "slug": "logitech",
+    "name": "Logitech",
+    "file": "logitech.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Logitech_logo.svg",
+    "notes": "Current (2015+) black wordmark."
+  },
+  {
+    "slug": "yealink",
+    "name": "Yealink",
+    "file": "yealink.png",
+    "source_url": "https://www.yealink.com/website-service/download/yealink-logo.png",
+    "notes": "Official download from yealink.com; 3964x838 PNG, transparent, green wordmark. No SVG found."
+  },
+  {
+    "slug": "aver",
+    "name": "AVer",
+    "file": "aver.svg",
+    "source_url": "https://www.aver.com/img/logo.svg",
+    "notes": "Official site header SVG."
+  },
+  {
+    "slug": "kramer",
+    "name": "Kramer",
+    "file": "kramer.png",
+    "source_url": "https://www.kramerav.com/wp-content/themes/kramer/assets/images/kramer-logo.png",
+    "notes": "Official site header PNG, 406x136 transparent (current gradient-loop logo). No SVG found."
+  },
+  {
+    "slug": "peoplelink",
+    "name": "PeopleLink",
+    "file": "peoplelink.png",
+    "source_url": "https://produpload.peoplelinkvc.com/images/logos_peoplelink-logo-black.webp",
+    "notes": "Official site logo; converted from WebP to PNG (1917x428, transparent)."
+  },
+  {
+    "slug": "att",
+    "name": "AT&T",
+    "file": "att.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/AT%26T_logo_2016.svg",
+    "notes": "Current AT&T globe + wordmark (2016)."
+  },
+  {
+    "slug": "lifesize",
+    "name": "Lifesize",
+    "file": "lifesize.png",
+    "source_url": "https://www.enghousevideo.com/wp-content/uploads/2026/04/Lifesize.png",
+    "notes": "Lifesize is now part of Enghouse Video (lifesize.com redirects to enghousevideo.com/lifesize). Lifesize logo from that page, 566x122 transparent PNG. No SVG found."
+  },
+  {
+    "slug": "avaya",
+    "name": "Avaya",
+    "file": "avaya.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Avaya_Logo.svg",
+    "notes": "Current red Avaya wordmark (Wikipedia infobox file)."
+  },
+  {
+    "slug": "zoom",
+    "name": "Zoom",
+    "file": "zoom.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Zoom_Logo_2022.svg",
+    "notes": "2022+ Zoom wordmark (#0B5CFF), as used in Wikipedia infobox for Zoom Communications. Zoom_Communications_Logo.svg on Commons is the older lighter blue, not used."
+  },
+  {
+    "slug": "asttecs",
+    "name": "astTECS",
+    "file": "asttecs.svg",
+    "source_url": "https://www.asttecs.com/wp-content/uploads/2026/08/astTECS_Logo-1.svg",
+    "notes": "Official site header SVG. Includes tagline 'Unified Communication with Open Source / ISO 9001:2015 CERTIFIED' under the wordmark; crop if a clean wordmark is needed."
+  },
+  {
+    "slug": "grandstream",
+    "name": "Grandstream",
+    "file": "grandstream.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/en/0/0c/Grandstream_Networks_logo.svg",
+    "notes": "Grandstream Networks logo (en.wikipedia non-free file) - matches current site logo (site only offers a 300px PNG)."
+  },
+  {
+    "slug": "matrix",
+    "name": "Matrix Comsec",
+    "file": "matrix.png",
+    "source_url": "https://www.matrixcomsec.com/wp-content/uploads/2024/07/Matrix-Corporate-Logo-1-1.png",
+    "notes": "Official site corporate logo, 500x188 transparent PNG ('MATRIX TELECOM | SECURITY'). No SVG found."
+  },
+  {
+    "slug": "acefone",
+    "name": "Acefone",
+    "file": "acefone.svg",
+    "source_url": "https://www.acefone.com/assets/img/logo.svg",
+    "notes": "Official site header SVG (acefone.com; acefone.in did not respond)."
+  },
+  {
+    "slug": "webex",
+    "name": "Cisco Webex",
+    "file": "webex.svg",
+    "source_url": "https://blog.webex.com/wp-content/uploads/2024/08/webex-primary-logo.svg",
+    "notes": "Official Webex 'primary logo' SVG (black wordmark) from the Webex blog. webex.com itself refused the script fetch. Wikipedia's 'Cisco Webex' file is the outdated pre-2021 logo and was not used."
+  },
+  {
+    "slug": "teams",
+    "name": "Microsoft Teams",
+    "file": "teams.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Microsoft_Office_Teams_%282025%E2%80%93present%29.svg",
+    "notes": "Current 2025 Teams icon. Icon only - Microsoft does not publish a Teams icon+wordmark lockup; pair with text 'Microsoft Teams' if needed."
+  },
+  {
+    "slug": "google-meet",
+    "name": "Google Meet",
+    "file": "google-meet.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Google_Meet_icon_%282026%29.svg",
+    "notes": "2026 gradient Workspace icon (yellow camera), used in the Wikipedia infobox; matches the 2026 Google Workspace icon redesign. Icon only, no official wordmark file found. The 2020 multicolour icon is at Commons Google_Meet_icon_(2020).svg if the client prefers the familiar version."
+  },
+  {
+    "slug": "sennheiser",
+    "name": "Sennheiser",
+    "file": "sennheiser.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Sennheiser_logo_%282019%29.svg",
+    "notes": "Current Sennheiser logo (symbol + wordmark, 2019)."
+  },
+  {
+    "slug": "shure",
+    "name": "Shure",
+    "file": "shure.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Shure_Logo.svg",
+    "notes": "Current Shure wordmark."
+  },
+  {
+    "slug": "biamp",
+    "name": "Biamp",
+    "file": "biamp.png",
+    "source_url": "https://cookie-cdn.cookiepro.com/logos/0e42b550-de6f-4bac-b64b-6b6df896be75/0006b896-85d7-45a8-8ca8-fac7d97e87bd/4c62daf8-1cdd-4245-bee1-f4b07b6b5891/Biamp_Logo_Black_Red.png",
+    "notes": "Standard Biamp logo (black with red dot) as served on biamp.com's consent banner; trimmed, 1069x352 transparent PNG. The biamp.com header currently shows a temporary 'biamp | 50' anniversary lockup, not used. No SVG found."
+  },
+  {
+    "slug": "audac",
+    "name": "AUDAC",
+    "file": "audac.png",
+    "source_url": "https://audac.eu/images/AUDAC-logo.webp",
+    "notes": "Official site logo; stacked symbol + wordmark; converted WebP to PNG, 600x647 transparent. No horizontal/SVG version found."
+  },
+  {
+    "slug": "xilica",
+    "name": "Xilica",
+    "file": "xilica.svg",
+    "source_url": "https://www.xilica.com/wp-content/uploads/2021/06/XilicaLogo_2020_NewX_RGB_Black.svg",
+    "notes": "Official 2020 'New X' black SVG (site header uses the white variant)."
+  },
+  {
+    "slug": "qsc",
+    "name": "QSC",
+    "file": "qsc.svg",
+    "source_url": "https://www.qsc.com/",
+    "notes": "QSC corporate wordmark from the inline SVG in the qsc.com header. It has no fill attribute, so it renders black. Commons 'QSC_Logo.svg' is a different company (QSC AG) and was not used."
+  },
+  {
+    "slug": "qsc-qsys",
+    "name": "Q-SYS (QSC platform brand, alternate for qsc)",
+    "file": "qsc-qsys.svg",
+    "source_url": "https://www.qsys.com/",
+    "notes": "Alternate file: Q-SYS logo (hex icon + wordmark) from the inline SVG in the qsys.com header. QSC's AV/conferencing products are sold under Q-SYS, so for a collaboration integrator this may be the more relevant mark."
+  },
+  {
+    "slug": "extron",
+    "name": "Extron",
+    "file": "",
+    "source_url": "",
+    "notes": "MISSING: extron.com rejects automated requests (WAF 'Request Rejected'); no Wikimedia Commons file; third-party logo sites refused through the proxy. Get it from Extron's site manually or from the partner portal."
+  },
+  {
+    "slug": "barco",
+    "name": "Barco",
+    "file": "barco.svg",
+    "source_url": "https://assets.barco.com/m/7a0788ed9e19f1ff/original/Barco-logo-files.zip",
+    "notes": "Official Barco logo pack (brand-resources page). Primary logo = white BARCO on a red block (that block is the logo, not a background). Converted from BARCO_cmyk_primarylogo_red.pdf to SVG with pdftocairo. The pack also has black-block and white PNGs (512px)."
+  },
+  {
+    "slug": "wyrestorm",
+    "name": "WyreStorm",
+    "file": "wyrestorm.png",
+    "source_url": "https://www.wyrestorm.com/wp-content/uploads/2025/09/logo-2.webp",
+    "notes": "Official site header logo (2025), converted WebP to PNG. Only 280x55, smaller than the 400px target. Larger or SVG files could not be fetched (Cloudflare 520 errors). Get a hi-res file from WyreStorm if it will be shown large."
+  },
+  {
+    "slug": "bosch",
+    "name": "Bosch",
+    "file": "bosch.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Bosch-logo.svg",
+    "notes": "Current Bosch armature + red wordmark."
+  },
+  {
+    "slug": "epson",
+    "name": "Epson",
+    "file": "epson.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Epson_logo.svg",
+    "notes": "Current blue Epson wordmark."
+  },
+  {
+    "slug": "viewsonic",
+    "name": "ViewSonic",
+    "file": "viewsonic.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/ViewSonic_logo.svg",
+    "notes": "Burgundy ViewSonic wordmark, as in the Wikipedia infobox. viewsonic.com's own header SVG is 4.4 MB with an embedded raster and was not used. The site also has a black 463px PNG: https://www.viewsonic.com/media/wysiwyg/VS-Logo-Black_1_.png"
+  },
+  {
+    "slug": "sony",
+    "name": "Sony",
+    "file": "sony.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg",
+    "notes": "Sony wordmark."
+  },
+  {
+    "slug": "optoma",
+    "name": "Optoma",
+    "file": "optoma.svg",
+    "source_url": "https://www.optoma.com/assets/img/logo-optoma.svg",
+    "notes": "Official site header SVG."
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "file": "samsung.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
+    "notes": "Samsung blue wordmark (no ellipse), current corporate wordmark."
+  },
+  {
+    "slug": "lg",
+    "name": "LG",
+    "file": "lg.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LG_logo_%282014%29.svg",
+    "notes": "LG face + grey wordmark (2014 flat version, still the corporate logo)."
+  },
+  {
+    "slug": "newline",
+    "name": "Newline",
+    "file": "newline.png",
+    "source_url": "https://newline-interactive.com/wp-content/uploads/2024/09/newline_logo_square.png",
+    "notes": "Official square logo (blue wordmark + 'Connect. Create. Collaborate.' tagline on white). White background turned transparent, then trimmed to 586x183. The site header logo is white-only and 334px: https://newline-interactive.com/wp-content/uploads/2018/12/logo2x-1.png"
+  },
+  {
+    "slug": "benq",
+    "name": "BenQ",
+    "file": "benq.svg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/BenQ_wordmark.svg",
+    "notes": "Current purple BenQ wordmark (Wikipedia infobox file)."
+  },
+  {
+    "slug": "unilumen",
+    "name": "Unilumin (listed as 'Unilumen')",
+    "file": "unilumin.svg",
+    "source_url": "https://www.unilumin.com/",
+    "notes": "'Unilumen' is assumed to be Unilumin, the LED-wall maker. unilumen.com is a parked domain for sale. This is the logo SVG from the unilumin.com header (rendered by JS), with the page's CSS colour variables filled in as the site's brand colours (#0046e2, #13B139, #DC2A28). File is named unilumin.svg, not unilumen.svg."
+  },
+  {
+    "slug": "absen",
+    "name": "Absen",
+    "file": "absen.png",
+    "source_url": "https://www.qsys.com/fileadmin/images/systems/Partners/absen-logo-541x301.png",
+    "notes": "absen.com sits behind a Cloudflare challenge, so the file came from the Absen page in Q-SYS's partner directory. The original is a white-background RGB PNG. White was turned transparent and the image trimmed (535x189). Not an official Absen download."
+  },
+  {
+    "slug": "atdec",
+    "name": "Atdec (UNCONFIRMED match for 'ATDSC')",
+    "file": "atdec.png",
+    "source_url": "https://cdn11.bigcommerce.com/s-iqp5to1dbf/images/stencil/original/image-manager/atdec-logo-tag-white-on-trn-rgb-600.png",
+    "notes": "UNCONFIRMED: no AV brand called 'ATDSC' was found, and Atdec (display mounts) is only a plausible typo, so confirm with the client. Official atdec.com header logo with tagline 'Infinite Mounting Possibilities'. WHITE on transparent, 600x83, needs a dark background or a CSS filter. No dark or colour version was found."
+  }
+]

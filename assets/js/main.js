@@ -1,6 +1,6 @@
 /*!
  * ZeroMiles website script
- * Version 2.0.0 (see CHANGELOG.md)
+ * Version 4.0.0 (see CHANGELOG.md)
  *
  * No dependencies. Every feature is progressive: without this file the
  * site stays readable, all links work and videos show their poster frame.
@@ -9,6 +9,7 @@
  *   2. Background videos: play/pause control, pause when off screen
  *   3. Parallax
  *   4. Name strips (marquee) pause control
+ *   4b. Hero reel caption, space tiles and space-row videos
  *   5. Consent banner + consent-gated Vercel Web Analytics
  *   6. Forms (Web3Forms)
  *   7. Helpers
@@ -265,6 +266,103 @@
   }
 
   /* ------------------------------------------------------------------
+     4b. Meeting-space videos
+     ------------------------------------------------------------------ */
+
+  // Load a lazily declared <source data-src> the first time it is needed.
+  function ensureSource(video) {
+    var source = video.querySelector("source[data-src]");
+    if (source) {
+      source.src = source.getAttribute("data-src");
+      source.removeAttribute("data-src");
+      video.load();
+    }
+  }
+
+  function tryPlay(video) {
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { /* blocked: poster stays */ });
+  }
+
+  // Hero reel: caption shows which space the video is on.
+  // data-chapters="0|Small meeting space;3.40|Huddle room;..."
+  function initReel() {
+    var video = document.querySelector("video[data-chapters]");
+    if (!video) return;
+    var label = document.querySelector("[data-reel-label]");
+    var count = document.querySelector("[data-reel-count]");
+    var bar = document.querySelector("[data-reel-bar]");
+    var chapters = video.getAttribute("data-chapters").split(";").map(function (c) {
+      var parts = c.split("|");
+      return { t: parseFloat(parts[0]), name: parts[1] };
+    });
+    var total = String(chapters.length).padStart(2, "0");
+    var current = -1;
+
+    video.addEventListener("timeupdate", function () {
+      var t = video.currentTime;
+      var i = 0;
+      for (var k = 0; k < chapters.length; k++) if (t >= chapters[k].t) i = k;
+      var start = chapters[i].t;
+      var end = i + 1 < chapters.length ? chapters[i + 1].t : (video.duration || start + 4);
+      if (bar) bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, (t - start) / (end - start))).toFixed(3) + ")";
+      if (i === current) return;
+      current = i;
+      if (label) label.textContent = chapters[i].name;
+      if (count) count.textContent = String(i + 1).padStart(2, "0") + " / " + total;
+    });
+  }
+
+  // Home tiles: video plays while the pointer is over the tile or it has
+  // keyboard focus. Touch screens and reduced-motion visitors see the poster.
+  function initTileVideos() {
+    var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!canHover || reduceMotion) return;
+    document.querySelectorAll("[data-space]").forEach(function (tile) {
+      var video = tile.querySelector("video[data-tile-video]");
+      if (!video) return;
+      function start() { ensureSource(video); tryPlay(video); }
+      function stop() { video.pause(); }
+      tile.addEventListener("mouseenter", start);
+      tile.addEventListener("mouseleave", stop);
+      tile.addEventListener("focus", start);
+      tile.addEventListener("blur", stop);
+    });
+  }
+
+  // Spaces page: the row in view plays; one button pauses them all.
+  function initRowVideos() {
+    var videos = Array.prototype.slice.call(document.querySelectorAll("video[data-row-video]"));
+    if (!videos.length) return;
+    var btn = document.querySelector("[data-row-videos-toggle]");
+    var paused = reduceMotion;
+    var inView = new Set();
+
+    function sync() {
+      videos.forEach(function (v) {
+        if (!paused && inView.has(v)) { ensureSource(v); tryPlay(v); }
+        else v.pause();
+      });
+    }
+    function label() {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.textContent = paused ? "Play videos" : "Pause videos";
+    }
+    label();
+    if (btn) btn.addEventListener("click", function () { paused = !paused; label(); sync(); });
+
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target);
+      });
+      sync();
+    }, { threshold: 0.5 });
+    videos.forEach(function (v) { io.observe(v); });
+  }
+
+  /* ------------------------------------------------------------------
      5. Consent banner + analytics
      ------------------------------------------------------------------ */
   function readConsent() {
@@ -457,6 +555,9 @@
     initVideos();
     initParallax();
     initMarquee();
+    initReel();
+    initTileVideos();
+    initRowVideos();
     initConsent();
     initForms();
     initYear();

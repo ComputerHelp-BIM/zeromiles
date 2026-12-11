@@ -1,0 +1,194 @@
+{
+ "absen": {
+  "file": "absen.webp",
+  "h": 41,
+  "w": 122
+ },
+ "acefone": {
+  "file": "acefone.webp",
+  "h": 38,
+  "w": 130
+ },
+ "asttecs": {
+  "file": "asttecs.webp",
+  "h": 29,
+  "w": 171
+ },
+ "att": {
+  "file": "att.webp",
+  "h": 45,
+  "w": 110
+ },
+ "audac": {
+  "file": "audac.webp",
+  "h": 48,
+  "w": 45
+ },
+ "avaya": {
+  "file": "avaya.webp",
+  "h": 38,
+  "w": 131
+ },
+ "aver": {
+  "file": "aver.webp",
+  "h": 40,
+  "w": 127
+ },
+ "barco": {
+  "file": "barco.webp",
+  "h": 48,
+  "w": 72
+ },
+ "benq": {
+  "file": "benq.webp",
+  "h": 38,
+  "w": 132
+ },
+ "biamp": {
+  "file": "biamp.webp",
+  "h": 40,
+  "w": 125
+ },
+ "bosch": {
+  "file": "bosch.webp",
+  "h": 33,
+  "w": 150
+ },
+ "cisco": {
+  "file": "cisco.webp",
+  "h": 48,
+  "w": 91
+ },
+ "epson": {
+  "file": "epson.webp",
+  "h": 35,
+  "w": 144
+ },
+ "google-meet": {
+  "file": "google-meet.webp",
+  "h": 32,
+  "icon": true,
+  "w": 41
+ },
+ "grandstream": {
+  "file": "grandstream.webp",
+  "h": 48,
+  "w": 105
+ },
+ "kramer": {
+  "file": "kramer.webp",
+  "h": 40,
+  "w": 126
+ },
+ "lg": {
+  "file": "lg.webp",
+  "h": 47,
+  "w": 107
+ },
+ "lifesize": {
+  "file": "lifesize.webp",
+  "h": 33,
+  "w": 152
+ },
+ "logitech": {
+  "file": "logitech.webp",
+  "h": 39,
+  "w": 128
+ },
+ "matrix": {
+  "file": "matrix.webp",
+  "h": 43,
+  "w": 115
+ },
+ "neat": {
+  "file": "neat.webp",
+  "h": 38,
+  "w": 132
+ },
+ "newline": {
+  "file": "newline.webp",
+  "h": 38,
+  "w": 131
+ },
+ "optoma": {
+  "file": "optoma.webp",
+  "h": 39,
+  "w": 128
+ },
+ "peoplelink": {
+  "file": "peoplelink.webp",
+  "h": 28,
+  "w": 176
+ },
+ "poly": {
+  "file": "poly.webp",
+  "h": 47,
+  "w": 107
+ },
+ "qsc": {
+  "file": "qsc.webp",
+  "h": 32,
+  "w": 156
+ },
+ "samsung": {
+  "file": "samsung.webp",
+  "h": 27,
+  "w": 176
+ },
+ "sennheiser": {
+  "file": "sennheiser.webp",
+  "h": 24,
+  "w": 176
+ },
+ "shure": {
+  "file": "shure.webp",
+  "h": 30,
+  "w": 168
+ },
+ "sony": {
+  "file": "sony.webp",
+  "h": 30,
+  "w": 169
+ },
+ "teams": {
+  "file": "teams.webp",
+  "h": 32,
+  "icon": true,
+  "w": 31
+ },
+ "unilumen": {
+  "file": "unilumen.webp",
+  "h": 30,
+  "w": 165
+ },
+ "viewsonic": {
+  "file": "viewsonic.webp",
+  "h": 28,
+  "w": 175
+ },
+ "webex": {
+  "file": "webex.webp",
+  "h": 35,
+  "w": 143
+ },
+ "wyrestorm": {
+  "file": "wyrestorm.webp",
+  "h": 31,
+  "w": 160
+ },
+ "xilica": {
+  "file": "xilica.webp",
+  "h": 34,
+  "w": 146
+ },
+ "yealink": {
+  "file": "yealink.webp",
+  "h": 33,
+  "w": 154
+ },
+ "zoom": {
+  "file": "zoom.webp",
+  "h": 34,
+  "w": 148
+ }
+}

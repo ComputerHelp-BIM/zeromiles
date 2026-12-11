@@ -1,13 +1,12 @@
 # ZeroMiles website
 
-Version **3.0.0** · Static HTML, CSS and JavaScript · No build step to deploy · Made for Vercel
+Version **4.0.0** · Static HTML, CSS and JavaScript · No build step to deploy · Made for Vercel
 
-**What changed in v3:**
-- **Logo:** the old white-box logo is replaced by a light-on-dark version.
-- **Diagrams:** each solution page has a technical diagram drawn for this site.
-- **Map:** an India coverage map shows the service hubs.
-- **Media:** every photo, still and video shares one colour grade, and each page has its own hero image or video.
-- **Copy:** a full review of the wording.
+**What changed in v4:**
+- **Colours:** white pages and black feature bands. Brand red appears only on "Request a demo".
+- **Meeting spaces:** a new page and home-page section covering six room types, from a small meeting space to an auditorium, each with its own video. The home hero is a reel through all six.
+- **Technology partners:** a new page with official partner logos in seven categories. Logos also appear on the home page and solution pages.
+- **Room planning:** a "See your room before we design it" section links to Neat Workspace Designer.
 
 See `CHANGELOG.md` for the complete list.
 
@@ -21,6 +20,8 @@ zeromiles-website/
 ├── solutions.html + solutions/     Hub + 4 pages, each with a system diagram
 ├── services.html  + services/      Hub + 5 pages
 ├── industries.html + industries/   Hub + 4 pages
+├── spaces.html                     Six meeting-space types, each with a video
+├── partners.html                   Partner logos in seven categories
 ├── clients.html  about.html  contact.html  support.html
 ├── insights.html + insights/       3 draft articles (noindex until approved)
 ├── request-demo.html  data-request.html
@@ -32,6 +33,7 @@ zeromiles-website/
 ├── assets/
 │   ├── css/styles.css   js/main.js   fonts/ (Archivo + OFL.txt)
 │   ├── img/             Logos, graded photos, video stills and posters, og-image.png
+│   │   └── partners/    One-colour partner logos (made by _source/make_logos.py)
 │   ├── video/           8 background videos (4.1 MB in total)
 │   └── CREDITS.md       Source and licence of every media file
 └── _source/                        Not deployed
@@ -40,32 +42,21 @@ zeromiles-website/
     ├── diagrams.py  india_map.py         System diagrams and coverage map
     ├── content.json                      Policy text and article bodies
     ├── make_media.py                     Rebuilds all photos, stills and videos
+    ├── make_logos.py                     Rebuilds the partner logo set
+    ├── partners-manifest.json            Display size of each partner logo
     └── media-manifest.json               Which clip and timestamp each file came from
 ```
 
-The folder is 7.4 MB and the deployed site 7.2 MB. The home page downloads 2.4 MB on first view and 2.6 MB after a full scroll; most of that is the hero video.
 
 ---
 
 ## 2. Updating your live site (zeromiles.vercel.app)
 
-Your GitHub repository is already connected to Vercel, so you only replace the files.
+The GitHub repository `ComputerHelp-BIM/zeromiles` is connected to Vercel. Every commit to `main` publishes the site within about a minute.
 
-1. **Branch:** on GitHub, create a branch called `v3` from `main`.
-2. **Upload:** on that branch, choose Add file → Upload files, and drag in everything inside this folder.
-   - Include the hidden `.vercelignore` and `.gitignore`. On a Mac, press Cmd+Shift+. in Finder to show them.
-   - GitHub accepts 100 files per upload. If it refuses, upload the `assets` folder first and the rest second.
-3. **Delete files v3 no longer uses** (from the branch):
-   - `assets/img/zeromiles-logo.png`, `photo-boardroom-dark.webp`, `photo-factory-hall.webp`, `photo-auditorium.webp`, `photo-city-aerial-night.webp`
-   - `hero-poster.webp`, `band-city-poster.webp`
-   - any `still-*.webp` or `.mp4` that isn't in this folder
-   - leftovers from v1 (`signal.gif`, `assets/img/CREDITS.md`)
-
-   They're harmless if left, just clutter.
-4. **Preview:** Vercel gives the branch its own link. Check:
-   - home, a solution page (diagram), About (map), the menus, and the demo form
-   - a phone, where the diagram should scroll sideways
-5. **Go live:** open a pull request from `v3` into `main` and merge it. Vercel publishes it. If anything is wrong, go to Deployments → previous deployment → Instant Rollback.
+- **Small change:** edit the file on GitHub, then commit to `main`.
+- **Bigger change:** create a branch first. Vercel gives the branch its own preview link. When it looks right, merge it into `main`.
+- **Undo:** in Vercel, go to Deployments, open the previous deployment and choose Instant Rollback.
 
 **First-time setup**, if needed elsewhere: import the repository in Vercel and choose framework preset **Other**, with no build command and no output directory.
 
@@ -90,6 +81,11 @@ Search the project for `To confirm`. Each placeholder shows as a yellow highligh
 | 9 | **Client check of the diagrams** (typical setups, not a promise of specific products) **and of the map** (simplified, following India's official boundaries) | Solution pages, home, About |
 | 10 | Approve the Insights drafts, then remove `noindex` | `insights/*.html` |
 | 11 | **Lawyer's review of every policy page** | Legal pages |
+| 12 | **Extron logo:** extron.com blocks automated downloads, so Extron shows as text. Add the official file and rerun `make_logos.py` | `/partners` |
+| 13 | **"ATDSC":** no AV brand by that name was found, so it is not listed. If it means Atdec (display mounts), send a dark version of the logo | `_source/data.py` |
+| 14 | **Unilumin:** listed as Unilumin, the LED-wall maker; the list said "Unilumen". Confirm | `/partners` |
+| 15 | **Poly:** the 2019 Poly logo is used, as HP publishes no separate HP Poly logo. Confirm, or supply the HP Poly mark | `/partners` |
+| 16 | **Partner status:** every brand on `/partners` is described as an official partnership. Confirm each, and that logo use is allowed under each partner programme | `/partners` |
 
 The CIN and GSTIN placeholders repeat on every page. Use find-and-replace across the project, or set them once in `_source/layout.py` and run the generator.
 
@@ -124,6 +120,14 @@ The generator **overwrites the HTML files**. If you edited HTML directly, copy t
 | Header, footer, logo, menus, consent banner | `_source/layout.py` |
 | Diagrams and their captions | `_source/diagrams.py` (`TITLES` at the bottom) |
 | Map hubs and installation towns | `_source/diagrams.py` (`HUBS`, `INSTALLS`) |
+| Partner list and categories | `_source/data.py` (`PARTNERS`, `PARTNER_CATS`) |
+| Meeting spaces (text, sizes, typical brands) | `_source/data.py` (`SPACES`) |
+
+**Adding a partner:**
+1. Put its logo (SVG preferred) in a folder with the others, and add it to that folder's `sources.json`.
+2. Run `python3 _source/make_logos.py --src <that folder> --out assets/img/partners`.
+3. Add the brand to `PARTNERS` and to a category in `PARTNER_CATS`.
+4. Run the generator.
 | Policy text and articles | `_source/content.json` |
 
 **Cache busting:** CSS and JS are cached for a year. When you change them:
@@ -203,4 +207,4 @@ Semantic versioning, `MAJOR.MINOR.PATCH`:
 - **MINOR:** a new page or section
 - **MAJOR:** a redesign or a change in visual identity
 
-v3.0.0 is a major release because the logo treatment, imagery and page structure all changed. Every URL stays the same.
+v4.0.0 is a major release because the colour scheme and visual identity changed. Every earlier URL still works; `/spaces` and `/partners` are new.
