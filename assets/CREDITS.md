@@ -2,7 +2,7 @@
 
 Every photo and video on this site is licensed for commercial use. No attribution is legally required; this record exists for audits.
 
-All media were produced by `_source/make_media.py` from the sources below, with one colour grade applied to everything. The script and `_source/media-manifest.json` show exactly which clip and timestamp each file comes from.
+All media were produced by `_source/make_media.py` from the sources below, with one colour grade applied to everything (v4.1: muted, near-neutral colour; video colour is also muted in CSS). The script and `_source/media-manifest.json` show exactly which clip and timestamp each file comes from.
 
 ## Videos (Mixkit, Stock Video Free License)
 

@@ -1,6 +1,6 @@
 {
   "name": "zeromiles-website",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "ZeroMiles marketing website. Static HTML, CSS and JavaScript; no build step needed to deploy.",
   "scripts": {

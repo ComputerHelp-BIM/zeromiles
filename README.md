@@ -1,12 +1,13 @@
 # ZeroMiles website
 
-Version **4.0.0** · Static HTML, CSS and JavaScript · No build step to deploy · Made for Vercel
+Version **4.1.0** · Static HTML, CSS and JavaScript · No build step to deploy · Made for Vercel
 
 **What changed in v4:**
 - **Colours:** white pages and black feature bands. Brand red appears only on "Request a demo".
 - **Meeting spaces:** a new page and home-page section covering six room types, from a small meeting space to an auditorium, each with its own video. The home hero is a reel through all six.
 - **Technology partners:** a new page with official partner logos in seven categories. Logos also appear on the home page and solution pages.
 - **Room planning:** a "See your room before we design it" section links to Neat Workspace Designer.
+- **4.1:** one muted grade across all imagery, tidier alignment, and motion (page transitions, image wipes, counters, a header that hides on scroll). All of it is switched off for reduced-motion visitors.
 
 See `CHANGELOG.md` for the complete list.
 

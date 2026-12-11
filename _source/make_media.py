@@ -95,24 +95,28 @@ PHOTOS = [
     "photo-factory-robots", "photo-lecture-hall", "photo-doctor-consultation", "photo-interactive-display",
 ]
 
-# One grade for everything: saturation 86-88%, shadows pulled slightly toward brand navy.
+# Videos: light grade here; the site also mutes all video colour in CSS (filter: saturate).
 VIDEO_GRADE = "eq=saturation=0.88:contrast=1.03,colorbalance=rs=-0.02:gs=-0.01:bs=0.03"
 # The hero reel carries white headline text, and its office footage is bright:
 # highlights are pulled down so text stays above 4.5:1 with the CSS scrim.
 HERO_TONE = "curves=all='0/0 0.5/0.42 1/0.78'"
 
 
-def grade_image(im, width=1600):
+# v4: muted, near-neutral grade so photos sit with the black-and-white design.
+SATURATION = 0.45
+STRONG_MUTE = {"photo-data-centre", "photo-technician-rack", "photo-rack-cabling", "photo-patch-cables",
+               "photo-city-light-trails", "photo-office-tower-night"}   # very saturated sources
+
+
+def grade_image(im, width=1600, saturation=SATURATION):
     im = im.convert("RGB")
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32) / 255
     lum = (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2])[..., None]
-    a = lum + (a - lum) * 0.86
-    navy = np.array([11, 14, 34], np.float32) / 255
-    w = 0.16 * (1 - lum) ** 2
-    a = a * (1 - w) + navy * w
-    a = np.clip((a - 0.5) * 1.04 + 0.5, 0, 1)
+    a = lum + (a - lum) * saturation
+    a = a * np.array([1.0, 0.995, 0.985], np.float32)     # neutral, a touch warm
+    a = np.clip((a - 0.5) * 1.06 + 0.5, 0, 1)
     return Image.fromarray((a * 255 + 0.5).astype(np.uint8))
 
 
@@ -194,7 +198,7 @@ def main():
                     if os.path.exists(os.path.join(a.photos, name + ext))), None)
         if not src:
             raise SystemExit(f"Missing original photo: {name}")
-        grade_image(Image.open(src)).save(os.path.join(img_dir, f"{name}.webp"), "WEBP", quality=78, method=6)
+        grade_image(Image.open(src), saturation=SATURATION * (0.35 if name in STRONG_MUTE else 1)).save(os.path.join(img_dir, f"{name}.webp"), "WEBP", quality=78, method=6)
 
     manifest = {"mixkit": MIXKIT, "videos": VIDEOS, "stills": STILLS, "photos": PHOTOS}
     with open(os.path.join(a.out, "media-manifest.json"), "w") as f:

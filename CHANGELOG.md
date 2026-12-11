@@ -11,6 +11,25 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Replace stock media with real ZeroMiles installations as they become available.
 - Legal review of the policy pages; approve the Insights drafts and remove `noindex`.
 
+## [4.1.0] - 2026-12-11
+
+Refinement release: imagery, alignment and motion.
+
+### Changed
+- **Imagery:** every photo and still now shares one muted, near-neutral grade, and video colour is muted to match. The most saturated technical photos (server rooms, cabling) were toned down further. Repeated images on the home page were replaced.
+- **Design / Build / Manage rows:** headings are smaller than section titles, so the page reads top-down. Each step now has a short rule beside its label.
+- **Space tiles:** lighter imagery. On desktop, the description opens on hover or keyboard focus. Label and text contrast were re-measured over every video frame (4.7:1 or better).
+
+### Added
+- **Motion** (all switched off for visitors who ask their device for reduced motion):
+  - Pages cross-fade into each other in browsers that support view transitions.
+  - The hero headline, text and buttons rise in on load, and the hero media settles from a slight zoom.
+  - Images and cards wipe up into view as you scroll, and section headings rise out of a mask. Content already on screen is never hidden.
+  - Partner logo cells draw in from the left.
+  - The "1000+", "50+" and "8" figures count up once.
+  - The header slides away while scrolling down and returns when scrolling up or when it receives keyboard focus.
+  - Smooth scrolling to in-page links.
+
 ## [4.0.0] - 2026-12-11
 
 Major release: new monochrome visual identity, two new pages and partner logos. Every existing URL still works.

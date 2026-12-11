@@ -4,7 +4,7 @@ import os
 import re
 from html import escape
 
-VERSION = "4.0.0"
+VERSION = "4.1.0"
 BASE_URL = "https://www.zeromiles.net.in"
 UPDATED = "11 December 2026"
 IMG = "/assets/img/"

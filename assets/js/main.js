@@ -1,6 +1,6 @@
 /*!
  * ZeroMiles website script
- * Version 4.0.0 (see CHANGELOG.md)
+ * Version 4.1.0 (see CHANGELOG.md)
  *
  * No dependencies. Every feature is progressive: without this file the
  * site stays readable, all links work and videos show their poster frame.
@@ -10,6 +10,7 @@
  *   3. Parallax
  *   4. Name strips (marquee) pause control
  *   4b. Hero reel caption, space tiles and space-row videos
+ *   4c. Scroll reveals, counters, hide-on-scroll header
  *   5. Consent banner + consent-gated Vercel Web Analytics
  *   6. Forms (Web3Forms)
  *   7. Helpers
@@ -363,6 +364,110 @@
   }
 
   /* ------------------------------------------------------------------
+     4c. Motion: scroll reveals, counters, hide-on-scroll header.
+     Nothing here runs for reduced-motion visitors. Content that is
+     already on screen when the page loads is never hidden.
+     ------------------------------------------------------------------ */
+  var REVEAL = [
+    [".frame, .card, .post__img, .space", "rv--wipe"],
+    [".head-row h2, .dbm h3, .space-row h2, .help h2, .band h2, .visualise h2, .partner-cat h2, .intro h2", "rv--rise"],
+    [".logo-grid li", "rv--cell"]
+  ];
+
+  function initReveal() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var fold = window.innerHeight * 0.92;
+    var targets = [];
+
+    REVEAL.forEach(function (pair) {
+      document.querySelectorAll(pair[0]).forEach(function (el) {
+        if (el.closest(".mega, .site-nav .mega, .marquee__viewport")) return;
+        if (el.getBoundingClientRect().top < fold) return;
+        el.classList.add("rv", pair[1]);
+        // Stagger siblings in a grid or list, up to six steps
+        var item = el.closest("li") || el;
+        var parent = item.parentElement;
+        if (parent) {
+          var idx = Array.prototype.indexOf.call(parent.children, item);
+          if (idx > 0) el.style.setProperty("--rv-delay", (idx % 6) * 80 + "ms");
+        }
+        targets.push(el);
+      });
+    });
+    document.querySelectorAll(".dbm__item").forEach(function (el) {
+      if (el.getBoundingClientRect().top >= fold) { el.classList.add("rv-pending"); targets.push(el); }
+    });
+
+    // A fully clipped element never counts as visible, so each target is
+    // watched through its parent, which is never clipped.
+    var watch = new Map();
+    targets.forEach(function (el) {
+      var host = el.classList.contains("rv") ? el.parentElement : el;
+      if (!watch.has(host)) watch.set(host, []);
+      watch.get(host).push(el);
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        watch.get(e.target).forEach(function (el) {
+          el.classList.add("rv-in");
+          el.classList.remove("rv-pending");
+        });
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+    watch.forEach(function (_, host) { io.observe(host); });
+  }
+
+  // Figures such as "1000+" count up once when they come into view.
+  function initCounters() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var els = Array.prototype.filter.call(document.querySelectorAll(".figures dd"), function (el) {
+      var m = el.textContent.trim().match(/^(\d+)(\+?)$/);
+      if (!m) return false;
+      return m[2] === "+" || m[1].length < 4;   // skip years such as 2016
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target;
+        var m = el.textContent.trim().match(/^(\d+)(\+?)$/);
+        var end = parseInt(m[1], 10), suffix = m[2], t0 = null, dur = 1400;
+        function step(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / dur);
+          var eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(end * eased) + suffix;
+          if (k < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function initHideHeader() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    var lastY = window.scrollY, ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY;
+      var busy = header.classList.contains("is-open") || document.body.classList.contains("menu-open") || header.contains(document.activeElement);
+      var hide = !busy && y > 320 && y > lastY + 4;
+      var show = busy || y < lastY - 4 || y <= 320;
+      if (hide) { header.classList.add("is-hidden"); document.body.classList.add("header-hidden"); }
+      else if (show) { header.classList.remove("is-hidden"); document.body.classList.remove("header-hidden"); }
+      if (Math.abs(y - lastY) > 4) lastY = y;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); document.body.classList.remove("header-hidden"); });
+  }
+
+  /* ------------------------------------------------------------------
      5. Consent banner + analytics
      ------------------------------------------------------------------ */
   function readConsent() {
@@ -558,6 +663,9 @@
     initReel();
     initTileVideos();
     initRowVideos();
+    initReveal();
+    initCounters();
+    initHideHeader();
     initConsent();
     initForms();
     initYear();

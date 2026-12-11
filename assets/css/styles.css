@@ -1,6 +1,6 @@
 /*!
  * ZeroMiles website stylesheet
- * Version 4.0.0 (see CHANGELOG.md)
+ * Version 4.1.0 (see CHANGELOG.md)
  *
  * Monochrome system: white pages, black feature bands, grey for structure.
  * Brand red appears in one place only: the "Request a demo" button.
@@ -577,7 +577,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------------------------------------------------------------------
    9. Design / Build / Manage rows
    ------------------------------------------------------------------ */
-.dbm { list-style: none; display: grid; gap: var(--s-8); }
+.dbm { list-style: none; display: grid; gap: var(--s-7); }
 .dbm__item {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -586,8 +586,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .dbm__item:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .dbm__item:nth-child(even) .frame { order: 2; }
-.dbm__step { display: block; font-size: var(--t-sm); font-weight: 600; color: var(--text-muted); margin-bottom: var(--s-3); font-variant-numeric: tabular-nums; }
-.dbm h3 { font-size: var(--t-xl); font-stretch: 112%; }
+.dbm__step { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-sm); font-weight: 600; color: var(--text-muted); margin-bottom: var(--s-4); font-variant-numeric: tabular-nums; }
+.dbm__step::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
+.dbm h3 { font-size: var(--t-lg); font-stretch: 110%; max-width: 20ch; }
+.dbm__item > div { max-width: 30rem; }
 .dbm p { margin-top: var(--s-4); color: var(--text-muted); }
 .dbm .text-link { margin-top: var(--s-5); }
 
@@ -745,7 +747,8 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--ink-2);
 }
 .space video, .space img {
-  filter: brightness(0.7);
+  filter: brightness(0.8) saturate(0.5);
+  transition: transform 1.2s var(--ease), filter 0.4s ease;
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -758,10 +761,10 @@ a:hover { text-decoration-thickness: 2px; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* Measured over every frame of the space videos: labels stay above 5:1 */
+  /* Measured over every frame of the space videos: labels 4.7:1, text 5:1 or more */
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 25%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.35) 100%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 32%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.66) 45%, rgba(0, 0, 0, 0.15) 100%);
 }
 .space__top { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--t-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
 .space__size { color: #e6e6e6; font-weight: 500; }
@@ -1159,3 +1162,70 @@ address { font-style: normal; }
   .logo-text { font-size: 1.125rem; }
   .logo-lockup { flex-direction: column; gap: var(--s-2); }
 }
+
+
+/* ---------------------------------------------------------------------
+   27. Image treatment and motion (v4.1)
+   Video colour is muted to match the graded photos. All movement below
+   runs only when the visitor's device allows motion.
+   ------------------------------------------------------------------ */
+.hero__media video, .media-hero__media video, .band__media video, .frame video { filter: saturate(0.5); }
+
+/* Space tiles: description slides open on hover or keyboard focus */
+@media (hover: hover) and (pointer: fine) {
+  .space p { max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; transition: max-height 0.45s var(--ease), margin-top 0.45s var(--ease), opacity 0.3s ease; }
+  .space:hover p, .space:focus-visible p { max-height: 6em; margin-top: var(--s-2); opacity: 1; }
+  .space:hover video, .space:focus-visible video { transform: scale(1.04); }
+}
+
+/* Header slides away while scrolling down and returns on the way up */
+.site-header { transition: transform 0.35s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+.site-header.is-hidden { transform: translateY(-100%); }
+.jump-bar { transition: top 0.35s var(--ease); }
+.header-hidden .jump-bar { top: 0; }
+
+/* Partner logo cells */
+.logo-grid li { transition: background-color 0.2s ease; }
+.logo-grid li:hover { background: var(--alt); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Page-to-page transition (supported browsers; others simply load the page) */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: vt-out 0.25s ease both; }
+  ::view-transition-new(root) { animation: vt-in 0.5s var(--ease) both; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-10px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+  /* Hero: headline lines rise out of a mask, then the text and buttons */
+  .hero__title, .hero__sub, .hero .btn-row, .media-hero h1, .media-hero p, .media-hero .btn-row, .reel {
+    animation: rise 0.95s var(--ease) both;
+  }
+  .hero__sub, .media-hero p { animation-delay: 0.12s; }
+  .hero .btn-row, .media-hero .btn-row { animation-delay: 0.24s; }
+  .reel { animation-delay: 0.4s; }
+  .hero__media, .media-hero__media { animation: settle 2.4s var(--ease) both; }
+  @keyframes rise {
+    from { transform: translateY(0.6em); clip-path: inset(0 0 100% 0); }
+    to { transform: none; clip-path: inset(-0.4em -0.4em -0.4em -0.4em); }
+  }
+  @keyframes settle { from { scale: 1.08; } to { scale: 1; } }
+
+  /* Scroll reveals, set up by main.js only for content below the fold:
+     images wipe up from the bottom edge, headings rise out of a mask. */
+  .rv { transition: clip-path 1s var(--ease), transform 1s var(--ease); transition-delay: var(--rv-delay, 0ms); }
+  .rv.rv--wipe { clip-path: inset(100% 0 0 0); }
+  .rv.rv--wipe img, .rv.rv--wipe video { scale: 1.14; transition: scale 1.4s var(--ease); transition-delay: var(--rv-delay, 0ms); }
+  .rv.rv--rise { clip-path: inset(0 0 100% 0); transform: translateY(0.5em); }
+  .rv.rv--cell { clip-path: inset(0 100% 0 0); }
+  .rv.rv-in { clip-path: inset(-0.4em -0.4em -0.4em -0.4em); transform: none; }
+  .rv.rv--wipe.rv-in { clip-path: inset(0 0 0 0); }
+  .rv.rv-in img, .rv.rv-in video { scale: 1; }
+
+  /* Lines under DBM steps and the space list draw in */
+  .dbm__step::before { transform-origin: left; transition: transform 0.9s var(--ease) 0.2s; }
+  .dbm__item.rv-pending .dbm__step::before { transform: scaleX(0); }
+}
+@media print { .rv { clip-path: none !important; transform: none !important; } .rv img, .rv video { scale: 1 !important; } }

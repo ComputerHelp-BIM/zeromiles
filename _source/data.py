@@ -27,7 +27,7 @@ DBM = [
      "photo-technician-rack.webp", "Engineer working on network cabling in an equipment rack", "/services/meeting-room-integration", "How we build rooms"),
     ("Manage", "Supported for as long as you run it.",
      "Support plans from 8×5 to 24×7×365, remote help from our Centre of Excellence in Mumbai, and field engineers in eight cities.",
-     "photo-data-centre.webp", "Rows of server racks in a data centre", "/services/managed-services", "How we look after systems"),
+     "still-contact-centre.webp", "Two support agents with headsets working at their screens", "/services/managed-services", "How we look after systems"),
 ]
 
 SOLUTIONS = [
@@ -137,7 +137,7 @@ SERVICES = [
         "slug": "system-integration", "title": "System integration",
         "short": "Brand-neutral design and installation across all four systems.",
         "lead": "Design and installation for video, voice, contact centre and AV systems that have to work together.",
-        "card_img": "photo-technician-rack.webp", "hero": {"image": "photo-patch-cables.webp"},
+        "card_img": "photo-patch-cables.webp", "hero": {"image": "photo-patch-cables.webp"},
         "points": ["Brand-neutral design based on your current and future needs",
                    "End-to-end installation by in-house engineers",
                    "Integration with Microsoft Teams, Zoom and Webex",
